@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "slug": "postgresql-17",
+  "topic": "PostgreSQL 17",
+  "aliases": [
+    "Postgres 17",
+    "PG17"
+  ],
+  "created": "2026-11-01",
+  "updated": "2026-11-01",
+  "runs": [
+    {
+      "date": "2026-11-01",
+      "goal": "Decide whether to upgrade the dev database from 16",
+      "scope": "New features and upgrade path",
+      "mode": "new"
+    }
+  ],
+  "summary": "PostgreSQL 17 is the major release after 16. Its main changes are incremental backups, SQL/JSON JSON_TABLE, and vacuum memory improvements. Upgrades from 16 use pg_upgrade or dump and restore.",
+  "subtopics": [
+    {
+      "name": "Release",
+      "status": "covered"
+    },
+    {
+      "name": "Backup",
+      "status": "covered"
+    },
+    {
+      "name": "Upgrade path",
+      "status": "partial"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "subtopic": "Release",
+      "claim": "PostgreSQL 17 was released on 2024-09-26.",
+      "kind": "fact",
+      "verdict": "verified",
+      "volatility": "slow",
+      "checked": "2026-11-01",
+      "sources": [
+        {
+          "url": "https://www.postgresql.org/about/news/postgresql-17-released-2936/",
+          "publisher": "PostgreSQL Global Development Group",
+          "title": "PostgreSQL 17 Released!",
+          "published": "2024-09-26",
+          "accessed": "2026-11-01",
+          "read": true
+        },
+        {
+          "url": "https://www.postgresql.org/docs/17/release-17.html",
+          "publisher": "PostgreSQL Global Development Group",
+          "title": "Release 17",
+          "published": "2024-09-26",
+          "accessed": "2026-11-01",
+          "read": true
+        },
+        {
+          "url": "https://endoflife.date/postgresql",
+          "publisher": "endoflife.date",
+          "title": "PostgreSQL",
+          "published": "undated",
+          "accessed": "2026-11-01",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "subtopic": "Backup",
+      "claim": "pg_basebackup supports incremental backups with --incremental, combined by pg_combinebackup.",
+      "kind": "fact",
+      "verdict": "partial",
+      "volatility": "medium",
+      "checked": "2026-11-01",
+      "sources": [
+        {
+          "url": "https://www.postgresql.org/docs/17/app-pgbasebackup.html",
+          "publisher": "PostgreSQL Global Development Group",
+          "published": "undated",
+          "accessed": "2026-11-01",
+          "read": true
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "subtopic": "Upgrade path",
+      "claim": "The latest 17.x minor release fixes all known upgrade bugs from 16.",
+      "kind": "fact",
+      "verdict": "unverified",
+      "volatility": "fast",
+      "checked": "2026-11-01",
+      "sources": [],
+      "notes": "Only forum posts found."
+    }
+  ],
+  "disputes": [
+    {
+      "point": "Upgrade method for large databases",
+      "sides": "pg_upgrade --link is fastest; some guides prefer logical replication for near-zero downtime.",
+      "claim_ids": [
+        "c3"
+      ]
+    }
+  ],
+  "misconceptions": [
+    "Incremental backup does not replace WAL archiving for point-in-time recovery."
+  ],
+  "gaps": [
+    "No primary source on upgrade bug status for 17.x."
+  ]
+}
