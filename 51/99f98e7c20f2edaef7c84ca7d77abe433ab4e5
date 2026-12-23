@@ -1,0 +1,23 @@
+skills/bone-up/schema.json
+  s_6355ac740b426a::t_a3716ce7cfd93b 1-377
+skills/bone-up/tests/fixtures/postgresql-17.json
+  s_6355ac740b426a::t_d5f5dff4232227 1-130
+skills/bone-up/tests/fixtures/postgresql-17.v1.json
+  s_6355ac740b426a::t_bd73302bc59df8 1-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5199f98e7c20f2edaef7c84ca7d77abe433ab4e5",
+  "prompts": {},
+  "sessions": {
+    "s_6355ac740b426a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0b2fd1e5-abc1-45ce-a285-f605d2c5d3fa",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "KnobleChipmunk <KnobleChipmunk@users.noreply.github.com>"
+    }
+  }
+}
